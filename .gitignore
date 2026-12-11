@@ -2,3 +2,4 @@ log.txt
 *.bak
 *.app
 .DS_Store
+errors.log

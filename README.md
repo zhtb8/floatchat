@@ -13,7 +13,8 @@ menu-bar-less background app with no Dock icon.
 - Screenshot buttons: send your whole screen or just the active window as the prompt.
 - Compact, translucent, always-on-top window you can drag and resize (it remembers its place).
 - Enter sends, Shift+Enter adds a newline, Esc hides, `/clear` resets the conversation.
-- Automatic retries and a model fallback chain when the API is busy.
+- Automatic retries with backoff and a model fallback chain. The model list is checked against the API at startup, and a request gives up after 45 seconds. Esc or the stop button cancels a pending request.
+- Clear warnings (shown in italics with a ⚠) for a taken hotkey, missing Screen Recording permission, or API errors. Failure reasons (never your messages) are logged to `~/FloatChat/errors.log`.
 - No browser and no web login: it talks to the API directly with your own key.
 
 ## Requirements
@@ -45,7 +46,7 @@ menu-bar-less background app with no Dock icon.
 ### Start at login (optional)
 
 Create `~/Library/LaunchAgents/local.floatchat.plist` that runs
-`~/Applications/FloatChat.app/Contents/MacOS/FloatChat` with `RunAtLoad` set to true, then load it:
+`~/Applications/FloatChat.app/Contents/MacOS/FloatChat` with `RunAtLoad` and `KeepAlive` set to true (so it restarts if it crashes), then load it:
 
 ```sh
 launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/local.floatchat.plist
